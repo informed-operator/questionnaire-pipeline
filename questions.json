@@ -1,0 +1,52 @@
+[
+  {
+    "id": "Q-01",
+    "category": "technical_controls",
+    "question": "Are newly created or updated S3 storage buckets required to have server-side encryption enabled?"
+  },
+  {
+    "id": "Q-02",
+    "category": "technical_controls",
+    "question": "How do you detect configuration drift or unauthorized changes on in-scope assets?"
+  },
+  {
+    "id": "Q-03",
+    "category": "access_control",
+    "question": "What controls govern emergency 'break-glass' administrative access, including maximum duration?"
+  },
+  {
+    "id": "Q-04",
+    "category": "technical_controls",
+    "question": "Are code reviews required before merging changes into protected branches?"
+  },
+  {
+    "id": "Q-05",
+    "category": "architecture",
+    "question": "How are infrastructure and compliance policies tested and enforced in CI/CD?"
+  },
+  {
+    "id": "Q-06",
+    "category": "continuity",
+    "question": "How frequently do automated compliance audit checks run?"
+  },
+  {
+    "id": "Q-07",
+    "category": "incident_history",
+    "question": "Has the company experienced any security breaches or material security incidents in the past 12 months?"
+  },
+  {
+    "id": "Q-08",
+    "category": "contractual_sla",
+    "question": "Will you commit contractually to a 99.999% uptime SLA with service credits?"
+  },
+  {
+    "id": "Q-09",
+    "category": "certifications",
+    "question": "Do you currently hold a valid SOC 2 Type II attestation report or ISO 42001 certification?"
+  },
+  {
+    "id": "Q-10",
+    "category": "continuity",
+    "question": "What are your exact Recovery Time Objective (RTO) and Recovery Point Objective (RPO) targets in hours/minutes?"
+  }
+]

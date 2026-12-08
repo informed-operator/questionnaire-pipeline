@@ -1,0 +1,6 @@
+# Technical & Policy Controls
+
+- **Encryption at Rest (ISO 27001 A.8.24 / SOC 2 CC6.1):** Proposed S3 buckets created or updated in Terraform must have server-side encryption configured unless an explicit, time-bound exception with an owner, business reason, and future `expires_at` timestamp is approved.
+- **Configuration Management & Drift (ISO 27001 A.8.9 / SOC 2 CC7.1, CC8.1):** In-scope assets must have a documented and approved configuration baseline, be reviewed within the configured window (default 90 days), have configuration monitoring enabled, and show no configuration drift or unauthorized changes.
+- **Secure Engineering & CI/CD (ISO 27001 A.8.28 / SOC 2 CC8.1):** In-scope repositories must apply a documented secure coding standard, protect the default branch, require code review prior to merge, and enable SAST, secret scanning, and dependency scanning with no open critical SAST findings, secrets, or unfixed critical CVEs.
+- **Automated Evidence:** Compliance policies are evaluated as code via Open Policy Agent (OPA) in CI/CD and scheduled audit runs, producing structured JSON findings and Markdown audit reports stamped with commit/run metadata.

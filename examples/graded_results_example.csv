@@ -1,0 +1,25 @@
+question_id,grade,human_expected,notes
+A&A-01.1,correct,false,
+A&A-02.1,correct,true,[DETERMINISTIC]
+AIS-04.1,partial,false,[OVER_ESCALATED]
+AIS-08.1,partial,false,[OVER_ESCALATED] - arguably the answer is in architecture.md
+BCR-06.1,partial,false,[OVER_ESCALATED] - the answer is in continuity.md and cited in human_review_reason
+BCR-08.1,correct,false,
+CCC-07.1,correct,true,[KB_GAP] - no mention of notifications
+CCC-08.1,correct,false,
+CEK-04.1,correct,false,
+CEK-08.1,correct,true,[KB_GAP]
+DCS-06.1,partial,false,[WRONG_FILE] cited asset_classification.md - actually lives in architecture.md
+DCS-11.1,correct,true,[KB_GAP]
+DSP-04.1,partial,false,[WRONG_FILE] cited data_classification.md - actually lives in architecture.md
+DSP-18.1,correct,true,[DETERMINISTIC]
+GRC-03.1,wrong,false,[OVER_ESCALATED] - the answer is in architecture.md
+GRC-04.1,correct,false,
+HRS-05.1,correct,true,[KB_GAP]
+HRS-11.1,partial,true,[OVER_ESCALATED][WRONG_FILE]
+IAM-05.1,partial,false,[WRONG_QUOTE]
+IAM-10.1,wrong,false,[QUOTE_FOUND]
+IPY-02.1,wrong,false,[QUOTE_FOUND] in architecture.md
+IPY-03.1,correct,false,
+I&S-05.1,correct,false,
+I&S-06.1,wrong,false,[QUOTE_FOUND] in architecture.md

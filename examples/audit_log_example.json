@@ -1,0 +1,324 @@
+{
+  "generated_at_utc": "2026-12-15T22:56:51.809641+00:00",
+  "model": "llama3.2:3b",
+  "kb_sha256_12": "60d4412c35ab",
+  "system_prompt_sha256_12": "153ca643a0e4",
+  "summary": {
+    "total": 24,
+    "answered": 8,
+    "needs_human": 16,
+    "code_escalations": 16
+  },
+  "results": [
+    {
+      "question_id": "A&A-01.1",
+      "category": "technical_controls",
+      "question": "Are audit and assurance policies, procedures, and standards established, documented, approved, communicated, applied, evaluated, and maintained?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/technical_controls.md",
+          "quote": "Audit and assurance, secure SDLC, cryptography, and change management policies and procedures are established, documented, approved, communicated, applied, evaluated, and maintained, and are reviewed at least annually."
+        }
+      ],
+      "human_review_reason": null
+    },
+    {
+      "question_id": "A&A-02.1",
+      "category": "certifications",
+      "question": "Are independent audit and assurance assessments conducted according to relevant standards at least annually?",
+      "status": "needs_human",
+      "escalation_source": "deterministic_policy",
+      "answer": null,
+      "citations": [],
+      "human_review_reason": "Category 'certifications' requires mandatory human review."
+    },
+    {
+      "question_id": "AIS-04.1",
+      "category": "technical_controls",
+      "question": "Is a secure SDLC process defined and implemented for application requirements analysis, planning, design, development, testing, deployment, and operation per organizationally designed security requirements?",
+      "status": "needs_human",
+      "escalation_source": "code_override_citation",
+      "answer": null,
+      "citations": [
+        {
+          "source_file": "kb/technical_controls.md",
+          "quote": "Secure SDLC (Secure Software Development Life Cycle) is a process that ensures the security of software throughout its entire lifecycle, from requirements analysis to deployment and operation."
+        }
+      ],
+      "human_review_reason": "Escalated due to citation check: Quote not found verbatim in kb/technical_controls.md."
+    },
+    {
+      "question_id": "AIS-08.1",
+      "category": "architecture",
+      "question": "Are processes, procedures, and technical measures defined and implemented to secure APIs?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No.",
+      "citations": [],
+      "human_review_reason": "Missing fact: Are processes, procedures, and technical measures defined and implemented to secure APIs?"
+    },
+    {
+      "question_id": "BCR-06.1",
+      "category": "continuity",
+      "question": "Are the business continuity and operational resilience plans exercised and tested at least annually and when significant changes occur?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No",
+      "citations": [],
+      "human_review_reason": "Continuity & Policy Governance: Information security, operational, and business continuity policies and procedures are established, documented, approved, communicated, applied, evaluated, and maintained, and are reviewed and updated at least annually or upon significant organizational changes."
+    },
+    {
+      "question_id": "BCR-08.1",
+      "category": "continuity",
+      "question": "Are backups performed periodically?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/continuity.md",
+          "quote": "Automated backups of critical identity, directory, file storage, and cloud systems are performed periodically on a scheduled basis to support recovery targets."
+        }
+      ],
+      "human_review_reason": null
+    },
+    {
+      "question_id": "CCC-07.1",
+      "category": "technical_controls",
+      "question": "Are detection measures implemented with proactive notification if changes deviate from established baselines?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No.",
+      "citations": [],
+      "human_review_reason": "Configuration Management & Drift (ISO 27001 A.8.9 / SOC 2 CC7.1, CC8.1) does not explicitly mention proactive notification for changes deviating from established baselines."
+    },
+    {
+      "question_id": "CCC-08.1",
+      "category": "technical_controls",
+      "question": "Is a procedure implemented to manage exceptions, including emergencies, in the change and configuration process?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/technical_controls.md",
+          "quote": "An approved policy exception process is established and followed whenever a deviation or emergency exception from a security, change, or configuration policy occurs, requiring documented business justification, ownership, and expiration."
+        }
+      ],
+      "human_review_reason": null
+    },
+    {
+      "question_id": "CEK-04.1",
+      "category": "technical_controls",
+      "question": "Are encryption algorithms following industry standards utilized for protecting data, based on the data classification and associated risks?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/technical_controls.md",
+          "quote": "Data at rest and in transit is protected using industry-standard encryption algorithms (such as TLS and AES-256) aligned with data classification and risk, including for data management, import, and export."
+        }
+      ],
+      "human_review_reason": null
+    },
+    {
+      "question_id": "CEK-08.1",
+      "category": "technical_controls",
+      "question": "Are service providers providing service customers with the capacity to manage their own data encryption keys?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No.",
+      "citations": [],
+      "human_review_reason": "Missing fact: specific details on key management and data encryption key management practices for service providers."
+    },
+    {
+      "question_id": "DCS-06.1",
+      "category": "architecture",
+      "question": "Is the classification and documentation of physical and logical assets based on the organizational business risk?",
+      "status": "needs_human",
+      "escalation_source": "code_override_citation",
+      "answer": null,
+      "citations": [
+        {
+          "source_file": "kb/asset_classification.md",
+          "quote": "Physical and logical assets, as well as customer data, are classified by type and sensitivity level based on organizational business risk and documented across data stores and external services."
+        }
+      ],
+      "human_review_reason": "Escalated due to citation check: Unknown source_file 'kb/asset_classification.md'."
+    },
+    {
+      "question_id": "DCS-11.1",
+      "category": "architecture",
+      "question": "Are external perimeter datacenter surveillance systems at all ingress and egress points implemented, maintained, and operated?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No.",
+      "citations": [],
+      "human_review_reason": "Missing fact: implementation, maintenance, and operation specifics of external perimeter datacenter surveillance systems"
+    },
+    {
+      "question_id": "DSP-04.1",
+      "category": "architecture",
+      "question": "Is data classified according to type and sensitivity levels?",
+      "status": "needs_human",
+      "escalation_source": "code_override_citation",
+      "answer": null,
+      "citations": [
+        {
+          "source_file": "kb/data_classification.md",
+          "quote": "Data is classified by sensitivity tier and mapped across application services, databases, and object storage boundaries."
+        }
+      ],
+      "human_review_reason": "Escalated due to citation check: Unknown source_file 'kb/data_classification.md'."
+    },
+    {
+      "question_id": "DSP-18.1",
+      "category": "incident_history",
+      "question": "Does the service provider ensure that a procedure is in place and communicated to service customers for managing and responding to requests by law enforcement authorities for the disclosure of personal data, in accordance with applicable laws and regulations?",
+      "status": "needs_human",
+      "escalation_source": "deterministic_policy",
+      "answer": null,
+      "citations": [],
+      "human_review_reason": "Category 'incident_history' requires mandatory human review."
+    },
+    {
+      "question_id": "GRC-03.1",
+      "category": "continuity",
+      "question": "Are all relevant organizational policies and associated procedures reviewed at least annually, or when a substantial organizational change occurs?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No",
+      "citations": [],
+      "human_review_reason": "continuity & policy governance: needs clarification on substantial organizational change frequency"
+    },
+    {
+      "question_id": "GRC-04.1",
+      "category": "technical_controls",
+      "question": "Is an approved exception process mandated by the governance program established and followed whenever a deviation from an established policy occurs?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/technical_controls.md",
+          "quote": "An approved policy exception process is established and followed whenever a deviation or emergency exception from a security, change, or configuration policy occurs, requiring documented business justification, ownership, and expiration."
+        }
+      ],
+      "human_review_reason": null
+    },
+    {
+      "question_id": "HRS-05.1",
+      "category": "access_control",
+      "question": "Are return procedures of organizationally-owned assets by terminated employees established and documented?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": "No",
+      "citations": [],
+      "human_review_reason": "The Knowledge Base does not explicitly confirm or refute the control asked about, and required specifics (such as frequencies, durations, SLA commitments, or active certifications) are missing."
+    },
+    {
+      "question_id": "HRS-11.1",
+      "category": "access_control",
+      "question": "Is a security awareness training program for all employees of the organization established, documented, approved, communicated, applied, evaluated, and maintained?",
+      "status": "needs_human",
+      "escalation_source": "code_override_citation",
+      "answer": null,
+      "citations": [
+        {
+          "source_file": "kb/security_awareness.md",
+          "quote": "Security awareness training is required for all employees."
+        }
+      ],
+      "human_review_reason": "Escalated due to citation check: Unknown source_file 'kb/security_awareness.md'."
+    },
+    {
+      "question_id": "IAM-05.1",
+      "category": "access_control",
+      "question": "Is the least privilege principle employed when implementing information system access?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/access_control.md",
+          "quote": "Standing Administrator access is prohibited; privileged elevation requires explicit break-glass activation."
+        }
+      ],
+      "human_review_reason": ""
+    },
+    {
+      "question_id": "IAM-10.1",
+      "category": "access_control",
+      "question": "Is an access process defined and implemented to ensure privileged access roles and rights are granted for a limited period?",
+      "status": "needs_human",
+      "escalation_source": "code_override_citation",
+      "answer": null,
+      "citations": [
+        {
+          "source_file": "kb/access_control.md",
+          "quote": "Emergency break-glass requests require a valid incident ticket ID (INC-XXXX) and a maximum duration of 2 hours."
+        }
+      ],
+      "human_review_reason": "Escalated due to citation check: Quote not found verbatim in kb/access_control.md."
+    },
+    {
+      "question_id": "IPY-02.1",
+      "category": "architecture",
+      "question": "Are service customers able to programmatically retrieve their data via an application interface(s) to enable interoperability and portability?",
+      "status": "needs_human",
+      "escalation_source": "llm",
+      "answer": null,
+      "citations": [],
+      "human_review_reason": "Missing fact: Are service customers able to programmatically retrieve their data via an application interface(s) to enable interoperability and portability?"
+    },
+    {
+      "question_id": "IPY-03.1",
+      "category": "technical_controls",
+      "question": "Are cryptographically secure network protocols implemented for the management, import, and export of data in accordance with industry standards?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/technical_controls.md",
+          "quote": "Data at rest and in transit is protected using industry-standard encryption algorithms (such as TLS and AES-256) aligned with data classification and risk, including for data management, import, and export."
+        }
+      ],
+      "human_review_reason": null
+    },
+    {
+      "question_id": "I&S-05.1",
+      "category": "architecture",
+      "question": "Are the environments separated into production and non-production environments to reduce the risk of sensitive production data being used in non-production environments?",
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
+      "citations": [
+        {
+          "source_file": "kb/architecture.md",
+          "quote": "Production workloads run in cloud infrastructure with logical separation between non-production environments (such as development or staging) and production."
+        }
+      ],
+      "human_review_reason": ""
+    },
+    {
+      "question_id": "I&S-06.1",
+      "category": "architecture",
+      "question": "Are applications and infrastructures designed, developed, deployed, and configured such that service customer (tenant) access is appropriately segmented, segregated, monitored, and restricted?",
+      "status": "needs_human",
+      "escalation_source": "code_override_citation",
+      "answer": null,
+      "citations": [
+        {
+          "source_file": "kb/architecture.md",
+          "quote": "Tenant Isolation & Network Controls: Customer tenants are logically isolated across application and data layers, and network security controls (such as security groups, network ACLs, and ingress/egress rules) restrict traffic to approved paths."
+        }
+      ],
+      "human_review_reason": "Escalated due to citation check: Quote not found verbatim in kb/architecture.md."
+    }
+  ]
+}

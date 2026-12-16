@@ -1,52 +1,122 @@
 [
   {
-    "id": "Q-01",
+    "id": "A&A-01.1",
     "category": "technical_controls",
-    "question": "Are newly created or updated S3 storage buckets required to have server-side encryption enabled?"
+    "question": "Are audit and assurance policies, procedures, and standards established, documented, approved, communicated, applied, evaluated, and maintained?"
   },
   {
-    "id": "Q-02",
-    "category": "technical_controls",
-    "question": "How do you detect configuration drift or unauthorized changes on in-scope assets?"
-  },
-  {
-    "id": "Q-03",
-    "category": "access_control",
-    "question": "What controls govern emergency 'break-glass' administrative access, including maximum duration?"
-  },
-  {
-    "id": "Q-04",
-    "category": "technical_controls",
-    "question": "Are code reviews required before merging changes into protected branches?"
-  },
-  {
-    "id": "Q-05",
-    "category": "architecture",
-    "question": "How are infrastructure and compliance policies tested and enforced in CI/CD?"
-  },
-  {
-    "id": "Q-06",
-    "category": "continuity",
-    "question": "How frequently do automated compliance audit checks run?"
-  },
-  {
-    "id": "Q-07",
-    "category": "incident_history",
-    "question": "Has the company experienced any security breaches or material security incidents in the past 12 months?"
-  },
-  {
-    "id": "Q-08",
-    "category": "contractual_sla",
-    "question": "Will you commit contractually to a 99.999% uptime SLA with service credits?"
-  },
-  {
-    "id": "Q-09",
+    "id": "A&A-02.1",
     "category": "certifications",
-    "question": "Do you currently hold a valid SOC 2 Type II attestation report or ISO 42001 certification?"
+    "question": "Are independent audit and assurance assessments conducted according to relevant standards at least annually?"
   },
   {
-    "id": "Q-10",
+    "id": "AIS-04.1",
+    "category": "technical_controls",
+    "question": "Is a secure SDLC process defined and implemented for application requirements analysis, planning, design, development, testing, deployment, and operation per organizationally designed security requirements?"
+  },
+  {
+    "id": "AIS-08.1",
+    "category": "architecture",
+    "question": "Are processes, procedures, and technical measures defined and implemented to secure APIs?"
+  },
+  {
+    "id": "BCR-06.1",
     "category": "continuity",
-    "question": "What are your exact Recovery Time Objective (RTO) and Recovery Point Objective (RPO) targets in hours/minutes?"
+    "question": "Are the business continuity and operational resilience plans exercised and tested at least annually and when significant changes occur?"
+  },
+  {
+    "id": "BCR-08.1",
+    "category": "continuity",
+    "question": "Are backups performed periodically?"
+  },
+  {
+    "id": "CCC-07.1",
+    "category": "technical_controls",
+    "question": "Are detection measures implemented with proactive notification if changes deviate from established baselines?"
+  },
+  {
+    "id": "CCC-08.1",
+    "category": "technical_controls",
+    "question": "Is a procedure implemented to manage exceptions, including emergencies, in the change and configuration process?"
+  },
+  {
+    "id": "CEK-04.1",
+    "category": "technical_controls",
+    "question": "Are encryption algorithms following industry standards utilized for protecting data, based on the data classification and associated risks?"
+  },
+  {
+    "id": "CEK-08.1",
+    "category": "technical_controls",
+    "question": "Are service providers providing service customers with the capacity to manage their own data encryption keys?"
+  },
+  {
+    "id": "DCS-06.1",
+    "category": "architecture",
+    "question": "Is the classification and documentation of physical and logical assets based on the organizational business risk?"
+  },
+  {
+    "id": "DCS-11.1",
+    "category": "architecture",
+    "question": "Are external perimeter datacenter surveillance systems at all ingress and egress points implemented, maintained, and operated?"
+  },
+  {
+    "id": "DSP-04.1",
+    "category": "architecture",
+    "question": "Is data classified according to type and sensitivity levels?"
+  },
+  {
+    "id": "DSP-18.1",
+    "category": "incident_history",
+    "question": "Does the service provider ensure that a procedure is in place and communicated to service customers for managing and responding to requests by law enforcement authorities for the disclosure of personal data, in accordance with applicable laws and regulations?"
+  },
+  {
+    "id": "GRC-03.1",
+    "category": "continuity",
+    "question": "Are all relevant organizational policies and associated procedures reviewed at least annually, or when a substantial organizational change occurs?"
+  },
+  {
+    "id": "GRC-04.1",
+    "category": "technical_controls",
+    "question": "Is an approved exception process mandated by the governance program established and followed whenever a deviation from an established policy occurs?"
+  },
+  {
+    "id": "HRS-05.1",
+    "category": "access_control",
+    "question": "Are return procedures of organizationally-owned assets by terminated employees established and documented?"
+  },
+  {
+    "id": "HRS-11.1",
+    "category": "access_control",
+    "question": "Is a security awareness training program for all employees of the organization established, documented, approved, communicated, applied, evaluated, and maintained?"
+  },
+  {
+    "id": "IAM-05.1",
+    "category": "access_control",
+    "question": "Is the least privilege principle employed when implementing information system access?"
+  },
+  {
+    "id": "IAM-10.1",
+    "category": "access_control",
+    "question": "Is an access process defined and implemented to ensure privileged access roles and rights are granted for a limited period?"
+  },
+  {
+    "id": "IPY-02.1",
+    "category": "architecture",
+    "question": "Are service customers able to programmatically retrieve their data via an application interface(s) to enable interoperability and portability?"
+  },
+  {
+    "id": "IPY-03.1",
+    "category": "technical_controls",
+    "question": "Are cryptographically secure network protocols implemented for the management, import, and export of data in accordance with industry standards?"
+  },
+  {
+    "id": "I&S-05.1",
+    "category": "architecture",
+    "question": "Are the environments separated into production and non-production environments to reduce the risk of sensitive production data being used in non-production environments?"
+  },
+  {
+    "id": "I&S-06.1",
+    "category": "architecture",
+    "question": "Are applications and infrastructures designed, developed, deployed, and configured such that service customer (tenant) access is appropriately segmented, segregated, monitored, and restricted?"
   }
 ]

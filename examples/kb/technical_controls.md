@@ -1,6 +1,14 @@
 # Technical & Policy Controls
 
+- **Encryption in Transit:** Network communications between clients, services, and data stores use TLS encryption in transit.
 - **Encryption at Rest (ISO 27001 A.8.24 / SOC 2 CC6.1):** Proposed S3 buckets created or updated in Terraform must have server-side encryption configured unless an explicit, time-bound exception with an owner, business reason, and future `expires_at` timestamp is approved.
+- **Key Management & Rotation:** Cryptographic keys are managed through cloud key management services with access restricted by policy and rotated on a scheduled basis.
 - **Configuration Management & Drift (ISO 27001 A.8.9 / SOC 2 CC7.1, CC8.1):** In-scope assets must have a documented and approved configuration baseline, be reviewed within the configured window (default 90 days), have configuration monitoring enabled, and show no configuration drift or unauthorized changes.
+- **Centralized Logging & Retention:** Security and audit logs are collected into centralized log storage and retained according to policy retention schedules.
+- **Monitoring & Alerting:** Authentication anomalies, policy violations, and suspicious security events are monitored and trigger alerts for investigation.
+- **Vulnerability & Dependency Scanning:** Source code, container images, and third-party dependencies are scanned in CI/CD and scheduled pipelines for known vulnerabilities and secrets.
 - **Secure Engineering & CI/CD (ISO 27001 A.8.28 / SOC 2 CC8.1):** In-scope repositories must apply a documented secure coding standard, protect the default branch, require code review prior to merge, and enable SAST, secret scanning, and dependency scanning with no open critical SAST findings, secrets, or unfixed critical CVEs.
 - **Automated Evidence:** Compliance policies are evaluated as code via Open Policy Agent (OPA) in CI/CD and scheduled audit runs, producing structured JSON findings and Markdown audit reports stamped with commit/run metadata.
+- **Audit, SDLC & Crypto Governance:** Audit and assurance, secure SDLC, cryptography, and change management policies and procedures are established, documented, approved, communicated, applied, evaluated, and maintained, and are reviewed at least annually.
+- **Approved Exception Process (GRC-04):** An approved policy exception process is established and followed whenever a deviation or emergency exception from a security, change, or configuration policy occurs, requiring documented business justification, ownership, and expiration.
+- **Industry-Standard Encryption:** Data at rest and in transit is protected using industry-standard encryption algorithms (such as TLS and AES-256) aligned with data classification and risk, including for data management, import, and export.

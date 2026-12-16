@@ -3,3 +3,4 @@ graded_results.csv
 settings.json
 kb/
 tmp/
+!examples/kb/

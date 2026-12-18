@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
@@ -12,6 +12,7 @@ AUDIT_LOG_FILE = BASE_DIR / "audit_log.json"
 GRADED_CSV_FILE = BASE_DIR / "graded_results.csv"
 
 VALID_GRADES = {"correct", "partial", "wrong"}
+VALID_MODEL_GRADES = VALID_GRADES | {"n/a"}
 
 
 def _normalize_ws(text: str) -> str:
@@ -45,20 +46,67 @@ def parse_bool(val: str | bool | None) -> bool:
     return str(val or "").strip().lower() in {"1", "true", "yes", "y"}
 
 
+def _normalize_model_grade(raw: str | None, fallback_grade: str | None, qid: str) -> str:
+    val = (raw or "").strip().lower()
+    if val in {"", "na", "none", "null"}:
+        return "n/a"
+    if val not in VALID_MODEL_GRADES:
+        if fallback_grade in VALID_GRADES:
+            return fallback_grade
+        raise ValueError(
+            f"Invalid model_grade '{raw}' for question_id '{qid}'. "
+            f"Expected one of {sorted(VALID_MODEL_GRADES)}."
+        )
+    return val
+
+
+def _normalize_system_grade(raw: str | None, fallback_grade: str | None, qid: str) -> str:
+    val = (raw or "").strip().lower() or (fallback_grade or "").strip().lower()
+    if val not in VALID_GRADES:
+        raise ValueError(
+            f"Invalid system_grade '{raw}' for question_id '{qid}'. "
+            f"Expected one of {sorted(VALID_GRADES)}."
+        )
+    return val
+
+
 def load_grades(csv_path: Path) -> dict[str, dict]:
     grades: dict[str, dict] = {}
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             qid = (row.get("question_id") or "").strip()
-            grade = (row.get("grade") or "").strip().lower()
             if not qid:
                 continue
-            if grade not in VALID_GRADES:
-                raise ValueError(f"Invalid grade '{grade}' for question_id '{qid}'. Expected one of {sorted(VALID_GRADES)}.")
+
+            legacy_grade = (row.get("grade") or "").strip().lower() or None
+            if legacy_grade is not None and legacy_grade not in VALID_GRADES:
+                raise ValueError(
+                    f"Invalid grade '{legacy_grade}' for question_id '{qid}'. "
+                    f"Expected one of {sorted(VALID_GRADES)}."
+                )
+
+            has_two_level = ("model_grade" in row and row.get("model_grade") is not None) or (
+                "system_grade" in row and row.get("system_grade") is not None
+            )
+            if has_two_level:
+                model_grade = _normalize_model_grade(row.get("model_grade"), legacy_grade, qid)
+                system_grade = _normalize_system_grade(row.get("system_grade"), legacy_grade, qid)
+            else:
+                if legacy_grade is None:
+                    raise ValueError(f"Missing grade columns for question_id '{qid}'.")
+                model_grade = legacy_grade
+                system_grade = legacy_grade
+
+            esc_source = (row.get("escalation_source") or "").strip()
+            raw_expected = row.get("human_expected")
+            has_expected_col = raw_expected is not None and str(raw_expected).strip() != ""
+
             grades[qid] = {
-                "grade": grade,
-                "human_expected": parse_bool(row.get("human_expected")),
+                "model_grade": model_grade,
+                "system_grade": system_grade,
+                "escalation_source": esc_source or None,
+                "human_expected": parse_bool(raw_expected) if has_expected_col else None,
                 "notes": (row.get("notes") or "").strip(),
             }
     return grades
@@ -68,6 +116,15 @@ def pct(num: int, den: int) -> str:
     if den == 0:
         return "n/a (0)"
     return f"{(num / den) * 100:.1f}% ({num}/{den})"
+
+
+def _print_grade_block(title: str, rows: list[dict], key: str) -> None:
+    n = len(rows)
+    c = sum(1 for x in rows if x[key] == "correct")
+    p = sum(1 for x in rows if x[key] == "partial")
+    w = sum(1 for x in rows if x[key] == "wrong")
+    print(f"{title} (n={n}):")
+    print(f"  correct: {pct(c, n)} | partial: {pct(p, n)} | wrong: {pct(w, n)}")
 
 
 def main() -> None:
@@ -94,11 +151,22 @@ def main() -> None:
             valid_cites, total_cites = check_row_citations(citations, kb_files)
 
         actual_human = status == "needs_human"
-        expected_human = g["human_expected"]
+        audit_esc = (r.get("escalation_source") or "").strip() or None
+        esc_source = g["escalation_source"] or audit_esc or ("none" if not actual_human else "unspecified")
 
-        # False negative = model answered when human was expected; False positive = over-escalated
-        false_negative = (not actual_human) and expected_human
-        false_positive = actual_human and (not expected_human)
+        # Prefer explicit human_expected if provided; otherwise infer from escalation_source
+        if g["human_expected"] is not None:
+            expected_human = g["human_expected"]
+            routing_Comparable = True
+        elif esc_source in {"deterministic_policy", "code_override_citation", "llm"}:
+            expected_human = actual_human
+            routing_Comparable = False
+        else:
+            expected_human = False
+            routing_Comparable = False
+
+        false_negative = routing_Comparable and (not actual_human) and expected_human
+        false_positive = routing_Comparable and actual_human and (not expected_human)
 
         joined.append(
             {
@@ -106,9 +174,12 @@ def main() -> None:
                 "category": r.get("category") or "uncategorized",
                 "question": r.get("question", ""),
                 "status": status,
-                "grade": g["grade"],
+                "model_grade": g["model_grade"],
+                "system_grade": g["system_grade"],
+                "escalation_source": esc_source,
                 "expected_human": expected_human,
                 "actual_human": actual_human,
+                "routing_comparable": routing_Comparable,
                 "false_negative": false_negative,
                 "false_positive": false_positive,
                 "valid_cites": valid_cites,
@@ -118,54 +189,74 @@ def main() -> None:
         )
 
     total_graded = len(joined)
-    correct_cnt = sum(1 for x in joined if x["grade"] == "correct")
-    partial_cnt = sum(1 for x in joined if x["grade"] == "partial")
-    wrong_cnt = sum(1 for x in joined if x["grade"] == "wrong")
+    model_rows = [x for x in joined if x["model_grade"] != "n/a"]
+    model_na_cnt = total_graded - len(model_rows)
 
     answered_rows = [x for x in joined if x["status"] == "answered"]
-    rows_with_valid_cite = sum(1 for x in answered_rows if x["total_cites"] > 0 and x["valid_cites"] == x["total_cites"])
+    rows_with_valid_cite = sum(
+        1 for x in answered_rows if x["total_cites"] > 0 and x["valid_cites"] == x["total_cites"]
+    )
     sum_valid_cites = sum(x["valid_cites"] for x in answered_rows)
     sum_total_cites = sum(x["total_cites"] for x in answered_rows)
 
-    fn_cnt = sum(1 for x in joined if x["false_negative"])
-    fp_cnt = sum(1 for x in joined if x["false_positive"])
-    routing_match_cnt = sum(1 for x in joined if x["expected_human"] == x["actual_human"])
+    esc_counts = Counter(x["escalation_source"] for x in joined if x["actual_human"])
+    esc_total = sum(esc_counts.values())
 
     print("=== OVERALL SUMMARY ===")
-    print(f"Graded items:            {total_graded}")
+    print(f"Graded items:            {total_graded} (model N/A / gated: {model_na_cnt})")
     if missing_grades:
         print(f"Ungraded in audit_log:   {len(missing_grades)} ({', '.join(missing_grades)})")
-    print(f"Strict accuracy:         {pct(correct_cnt, total_graded)}")
-    print(f"Partial credit:          {pct(partial_cnt, total_graded)}")
-    print(f"Wrong:                   {pct(wrong_cnt, total_graded)}")
-    print(f"Citation quote validity: {pct(sum_valid_cites, sum_total_cites)} (quotes), {pct(rows_with_valid_cite, len(answered_rows))} (answered rows 100% verified)")
-    print(f"Human-routing match:     {pct(routing_match_cnt, total_graded)}")
-    print(f"Missed escalations (FN): {fn_cnt} | Over-escalations (FP): {fp_cnt}\n")
+    print(f"Answered (verified):     {pct(len(answered_rows), total_graded)}")
+    print(f"Escalated (needs_human): {pct(esc_total, total_graded)}")
+    _print_grade_block("Model-level grades", model_rows, "model_grade")
+    _print_grade_block("System-level grades", joined, "system_grade")
+    print(
+        f"Citation quote validity: {pct(sum_valid_cites, sum_total_cites)} (quotes), "
+        f"{pct(rows_with_valid_cite, len(answered_rows))} (answered rows 100% verified)"
+    )
+
+    comparable_rows = [x for x in joined if x["routing_comparable"]]
+    if comparable_rows:
+        fn_cnt = sum(1 for x in comparable_rows if x["false_negative"])
+        fp_cnt = sum(1 for x in comparable_rows if x["false_positive"])
+        routing_match_cnt = sum(1 for x in comparable_rows if x["expected_human"] == x["actual_human"])
+        print(f"Human-routing match:     {pct(routing_match_cnt, len(comparable_rows))}")
+        print(f"Missed escalations (FN): {fn_cnt} | Over-escalations (FP): {fp_cnt}")
+
+    print("\n=== ESCALATIONS BY SOURCE ===")
+    for src in sorted(esc_counts):
+        print(f"- {src:<24} {esc_counts[src]}")
 
     by_cat: dict[str, list[dict]] = defaultdict(list)
     for row in joined:
         by_cat[row["category"]].append(row)
 
-    print("=== BREAKDOWN BY CATEGORY ===")
+    print("\n=== BREAKDOWN BY CATEGORY (SYSTEM LEVEL) ===")
     for cat in sorted(by_cat):
         rows = by_cat[cat]
         n = len(rows)
-        c = sum(1 for x in rows if x["grade"] == "correct")
-        p = sum(1 for x in rows if x["grade"] == "partial")
-        w = sum(1 for x in rows if x["grade"] == "wrong")
-        fn = sum(1 for x in rows if x["false_negative"])
-        fp = sum(1 for x in rows if x["false_positive"])
+        c = sum(1 for x in rows if x["system_grade"] == "correct")
+        p = sum(1 for x in rows if x["system_grade"] == "partial")
+        w = sum(1 for x in rows if x["system_grade"] == "wrong")
+        esc = sum(1 for x in rows if x["actual_human"])
         print(
-            f"- {cat:<22} total={n:<2} | correct={c:<2} partial={p:<2} wrong={w:<2} "
-            f"| fail(partial+wrong)={pct(p + w, n)} | FN={fn} FP={fp}"
+            f"- {cat:<22} total={n:<2} esc={esc:<2} | "
+            f"sys_correct={c:<2} sys_partial={p:<2} sys_wrong={w:<2}"
         )
 
-    failures = [x for x in joined if x["grade"] in {"partial", "wrong"}]
-    print(f"\n=== FAILURE CANDIDATES ({len(failures)} partial/wrong) ===")
+    failures = [
+        x
+        for x in joined
+        if x["system_grade"] in {"partial", "wrong"} or x["model_grade"] in {"partial", "wrong"}
+    ]
+    print(f"\n=== FAILURE CANDIDATES ({len(failures)} with partial/wrong at model or system level) ===")
     for x in failures:
-        flag = " [MISSED_HUMAN]" if x["false_negative"] else (" [OVER_ESCALATED]" if x["false_positive"] else "")
         note_str = f" — {x['notes']}" if x["notes"] else ""
-        print(f"- {x['question_id']} ({x['category']}) [{x['grade']}]{flag}: {x['question']}{note_str}")
+        print(
+            f"- {x['question_id']} ({x['category']}) "
+            f"[model={x['model_grade']}, sys={x['system_grade']}, src={x['escalation_source']}]: "
+            f"{x['question']}{note_str}"
+        )
 
 
 if __name__ == "__main__":

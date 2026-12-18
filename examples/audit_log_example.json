@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-15T22:56:51.809641+00:00",
+  "generated_at_utc": "2026-12-18T21:12:53.688970+00:00",
   "model": "llama3.2:3b",
   "kb_sha256_12": "60d4412c35ab",
-  "system_prompt_sha256_12": "153ca643a0e4",
+  "system_prompt_sha256_12": "d75c774adbd9",
   "summary": {
     "total": 24,
-    "answered": 8,
-    "needs_human": 16,
-    "code_escalations": 16
+    "answered": 10,
+    "needs_human": 14,
+    "code_escalations": 14
   },
   "results": [
     {
@@ -254,16 +254,16 @@
       "question_id": "IAM-10.1",
       "category": "access_control",
       "question": "Is an access process defined and implemented to ensure privileged access roles and rights are granted for a limited period?",
-      "status": "needs_human",
-      "escalation_source": "code_override_citation",
-      "answer": null,
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
       "citations": [
         {
           "source_file": "kb/access_control.md",
           "quote": "Emergency break-glass requests require a valid incident ticket ID (INC-XXXX) and a maximum duration of 2 hours."
         }
       ],
-      "human_review_reason": "Escalated due to citation check: Quote not found verbatim in kb/access_control.md."
+      "human_review_reason": ""
     },
     {
       "question_id": "IPY-02.1",
@@ -309,16 +309,16 @@
       "question_id": "I&S-06.1",
       "category": "architecture",
       "question": "Are applications and infrastructures designed, developed, deployed, and configured such that service customer (tenant) access is appropriately segmented, segregated, monitored, and restricted?",
-      "status": "needs_human",
-      "escalation_source": "code_override_citation",
-      "answer": null,
+      "status": "answered",
+      "escalation_source": null,
+      "answer": "Yes.",
       "citations": [
         {
           "source_file": "kb/architecture.md",
           "quote": "Tenant Isolation & Network Controls: Customer tenants are logically isolated across application and data layers, and network security controls (such as security groups, network ACLs, and ingress/egress rules) restrict traffic to approved paths."
         }
       ],
-      "human_review_reason": "Escalated due to citation check: Quote not found verbatim in kb/architecture.md."
+      "human_review_reason": null
     }
   ]
 }

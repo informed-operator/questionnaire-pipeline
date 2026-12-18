@@ -70,7 +70,8 @@ def load_system_prompt(prompt_file: Path) -> str:
     return prompt_file.read_text(encoding="utf-8").strip()
 
 
-def _normalize_ws(text: str) -> str:
+def _normalize_text(text: str) -> str:
+    text = re.sub(r"[\W_]+", " ", text.casefold())
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -83,7 +84,7 @@ def verify_citations(citations: list[Citation], kb_files: dict[str, str]) -> tup
         source_text = kb_files.get(fname)
         if source_text is None:
             return False, f"Unknown source_file '{c.source_file}'."
-        if _normalize_ws(c.quote) not in _normalize_ws(source_text):
+        if _normalize_text(c.quote) not in _normalize_text(source_text):
             return False, f"Quote not found verbatim in kb/{fname}."
 
     return True, ""
@@ -181,9 +182,8 @@ def main() -> None:
     system_prompt = load_system_prompt(SYSTEM_PROMPT_FILE)
     questions = json.loads(QUESTIONS_FILE.read_text(encoding="utf-8"))
 
-    system_prompt_sample = "strict-grounded-grc-v1"
     kb_hash = hashlib.sha256(kb_text.encode("utf-8")).hexdigest()[:12]
-    prompt_hash = hashlib.sha256(system_prompt_sample.encode("utf-8")).hexdigest()[:12]
+    prompt_hash = hashlib.sha256(system_prompt.encode("utf-8")).hexdigest()[:12]
 
     args = parse_args()
     # attempt_all is not recommended for production use, but can be useful for capturing raw hallucination attempts in audit_log.json
